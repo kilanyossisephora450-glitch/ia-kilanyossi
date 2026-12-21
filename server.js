@@ -10,7 +10,7 @@ http.createServer(async(req,res)=>{
   try{const {message}=JSON.parse(body);
    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents:[{parts:[{text:String(message).slice(0,1000)}]}]})});
    const d=await r.json();const text=d.candidates?.[0]?.content?.parts?.[0]?.text||"Écris-moi sur WhatsApp, je te réponds vite.";
-   res.setHeader('Content-Type','application/json');res.end(JSON.stringify({reply:text}));
+   res.setHeader('Content-Type','application/json');res.end(JSON.stringify({reply:text,debug:d.error?{status:r.status,message:d.error.message}:undefined}));
   }catch(e){res.statusCode=500;res.end(JSON.stringify({reply:"Petit souci, écris-moi sur WhatsApp."}))}
  });
 }).listen(process.env.PORT||3000);
